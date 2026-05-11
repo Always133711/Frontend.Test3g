@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atrium | Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/Favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body data-page="portfolio">
+    <!-- Header -->
+    <header class="site-header">
+      <nav class="header-bar" aria-label="Primary navigation">
+        <div class="header-content">
+          <div class="header-group">
+            <a class="icon-button" href="Home.html" aria-label="Home">
+              <img src="assets/home.svg" alt="" />
+            </a>
+            <div class="desktop-nav">
+              <a class="ui-button" href="portfolio.html" aria-current="page">Portfolio</a>
+              <a class="ui-button" href="about.html">About</a>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <button class="icon-button burger-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+              <img src="assets/menu.svg" alt="" />
+            </button>
+            <button class="icon-button header-phone" type="button" data-popup-open aria-label="Open contact form">
+              <img src="assets/phone.svg" alt="" />
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Mobile Menu -->
+      <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" aria-hidden="true">
+        <a class="ui-button" href="portfolio.html" aria-current="page">Portfolio</a>
+        <a class="ui-button" href="about.html">About</a>
+        <button class="icon-button" type="button" data-popup-open aria-label="Open contact form">
+          <img src="assets/phone.svg" alt="" />
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero hero-portfolio hero-full" aria-labelledby="portfolioTitle">
+        <div class="hero-content">
+          <h1 class="glow-title" id="portfolioTitle">Portfolio</h1>
+          <p class="hero-copy">Lorem ipsum dolor sit<br />amet consectetur.</p>
+        </div>
+      </section>
+
+      <!-- Works -->
+      <section class="panel works-panel container" aria-labelledby="worksTitle">
+        <h2 class="glow-heading" id="worksTitle">Our Works</h2>
+        <div class="works-grid" data-dynamic="works"></div>
+      </section>
+
+      <!-- 3D Scene -->
+      <section class="scene-shell container" aria-label="Blueprint scene">
+        <div class="blueprint-scene" data-blueprint-scene>
+          <p class="scene-status" data-scene-status>Loading</p>
+        </div>
+      </section>
+
+      <!-- Navigation Cards -->
+      <section class="panel nav-cards container" aria-label="Page navigation">
+        <a class="nav-card nav-card-home" href="Home.html">
+          <span class="glow-heading">Home</span>
+          <small>Lorem ipsum dolor sit<br />amet consectetur.</small>
+        </a>
+        <a class="nav-card nav-card-portfolio" href="portfolio.html">
+          <span class="glow-heading">Portfolio</span>
+          <small>Lorem ipsum dolor sit<br />amet consectetur.</small>
+        </a>
+        <a class="nav-card nav-card-about" href="about.html">
+          <span class="glow-heading">About</span>
+          <small>Lorem ipsum dolor sit<br />amet consectetur.</small>
+        </a>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <section class="footer-brand" aria-label="Atrium">
+          <a class="icon-button" href="Home.html" aria-label="Home">
+            <img src="assets/home.svg" alt="" />
+          </a>
+          <h2>Atrium</h2>
+          <p>Lorem ipsum dolor sit<br />amet consectetur.</p>
+        </section>
+        <section class="footer-column footer-links" aria-labelledby="footerLinksTitle">
+          <h2 id="footerLinksTitle">Links</h2>
+          <a class="ui-button tiny" href="Home.html">Home</a>
+          <a class="ui-button tiny" href="portfolio.html">Portfolio</a>
+          <a class="ui-button tiny" href="about.html">About</a>
+        </section>
+        <section class="footer-column footer-contacts" aria-labelledby="footerContactsTitle">
+          <h2 id="footerContactsTitle">Contacts</h2>
+          <button class="copy-button" type="button" data-copy="Example@Example.com">Email: Example@Example.com</button>
+          <button class="copy-button" type="button" data-copy="+1 (111) 111-11-11">Phone: +1 (111) 111-11-11</button>
+          <button class="copy-button" type="button" data-copy="22177, Geneva Street, New York, NY 10011">Address: 22177, Geneva Street,<br />New York, NY 10011</button>
+        </section>
+        <section class="footer-column" aria-labelledby="footerAgreementsTitle">
+          <h2 id="footerAgreementsTitle">Agreements</h2>
+          <a class="ui-button tiny" href="#">Privacy Policy</a>
+          <a class="ui-button tiny" href="#">User License Agreement</a>
+        </section>
+      </div>
+    </footer>
+
+    <!-- Contact Popup -->
+    <div class="popup-overlay" data-popup aria-hidden="true">
+      <div class="contact-popup" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+        <button class="popup-close" type="button" data-popup-close aria-label="Close contact form"></button>
+        <h2 id="contactTitle">Contact form</h2>
+        <form class="contact-form" novalidate data-contact-form>
+          <label>
+            <span class="sr-only">Phone</span>
+            <input type="tel" name="phone" placeholder="+1(234)567-89-10" autocomplete="tel" required />
+          </label>
+          <label>
+            <span class="sr-only">Email</span>
+            <input type="email" name="email" placeholder="Your@email.com" autocomplete="email" required />
+          </label>
+          <label>
+            <span class="sr-only">Full name</span>
+            <input type="text" name="name" placeholder="First+Second name" autocomplete="name" required minlength="3" />
+          </label>
+          <button class="ui-button" type="submit">Send</button>
+          <p class="form-message" data-form-message aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
