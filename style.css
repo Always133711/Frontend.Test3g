@@ -23,6 +23,7 @@
   --transition-fast: 180ms ease;
   --transition-medium: 220ms ease;
   --transition-slow: 260ms ease;
+  --transition-carousel: 500ms ease-in-out;
 }
 
 * {
@@ -353,34 +354,62 @@ main {
 .texture-slider {
   position: relative;
   width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius);
+  touch-action: pan-y;
+  user-select: none;
 }
 
 .texture-track {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
   gap: 10px;
   align-items: stretch;
+  transition: none;
+  will-change: transform;
+}
+
+.texture-track.is-animating {
+  transition: transform var(--transition-carousel);
+}
+
+.texture-track.is-resetting .texture-slide {
+  transition: none;
+}
+
+.texture-track.is-dragging,
+.texture-track.is-dragging .texture-slide {
+  cursor: grabbing;
 }
 
 .texture-slide {
   position: relative;
+  flex: 0 0 calc((100% - 20px) / 3);
   aspect-ratio: 1 / 1;
   margin: 0;
   overflow: hidden;
   border-radius: var(--radius);
-  opacity: 0.84;
-  transition: opacity var(--transition-medium), transform var(--transition-medium);
+  scale: 90%;
+  cursor: pointer;
+  transition:
+    opacity var(--transition-medium),
+    scale var(--transition-carousel),
+    transform var(--transition-carousel);
 }
 
 .texture-slide.is-active {
   opacity: 1;
+  cursor: default;
   transform: scale(1.01);
+  scale: 100%;
 }
 
 .texture-slide img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 .slider-button {
@@ -428,6 +457,35 @@ main {
 
 .slider-next::before {
   transform: translate(-65%, -50%) rotate(135deg);
+}
+
+.slider-dots {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  gap: 10px;
+  transform: translateX(-50%);
+}
+
+.slider-dot {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(241, 241, 241, 0.45);
+  cursor: pointer;
+  transition: background var(--transition-fast), filter var(--transition-fast), transform var(--transition-fast);
+}
+
+.slider-dot.is-active,
+.slider-dot:hover,
+.slider-dot:focus-visible {
+  background: var(--white);
+  filter: var(--icon-glow-hover);
+  transform: scale(1.15);
 }
 
 .nav-cards {
@@ -946,16 +1004,24 @@ main {
   }
 
   .texture-track {
-    grid-template-columns: 1fr;
+    display: flex;
+    gap: 0;
   }
 
   .texture-slide {
-    display: none;
+    flex-basis: 100%;
+    display: block;
     aspect-ratio: 1 / 1.08;
+    opacity: 1;
+    transform: none;
   }
 
   .texture-slide.is-active {
-    display: block;
+    transform: none;
+  }
+
+  .slider-dots {
+    bottom: 12px;
   }
 
   .nav-cards,
